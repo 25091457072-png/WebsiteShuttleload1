@@ -25,41 +25,39 @@ Aplikasi web analisis olahraga untuk **UAS Teknologi Olahraga**, D4 Analisis Per
 
 ---
 
-## Struktur Proyek (React JSX + Berkas UAS)
+## Struktur Proyek (HTML, CSS & JS Eksternal — Nol Inline)
 
 ```text
 shuttleload-srpe/
-├── shuttleload-jsx.html                     # Website React JSX siap buka langsung di browser
-├── ShuttleLoad.jsx                          # Komponen React JSX modular (untuk Vite / Next.js / React)
-├── README.md
-└── shuttleload-srpe/                        # Arsip versi HTML/CSS/JS offline + berkas UAS
-    ├── index.html
-    ├── README.md
-    ├── css/
-    │   ├── styles.css
-    │   ├── print.css
-    │   └── rumus-sheet.css                  # Stylesheet lembar rumus 1 halaman A4
-    ├── js/
-    │   ├── app.js, charts.js, data.js, export.js, formulas.js
-    │   └── rumus-print.js                   # Event cetak lembar rumus standalone
-    └── deliverables/
-        ├── lembar_rumus_dan_rujukan.html    # Lembar rumus & rujukan 1 hlm (Print → Save as PDF)
-        ├── data_uji_simulasi_bulutangkis.csv
-        ├── rekap_tim_simulasi_bulutangkis.csv
-        ├── draft_5_slide_presentasi.md
-        └── skrip_video_demo_2_menit.md
+├── index.html                               # Aplikasi web utama (5 tab, nol inline CSS/JS)
+├── css/
+│   ├── styles.css                           # Stylesheet utama + tema terang/gelap + responsif
+│   ├── print.css                            # Stylesheet cetak PDF dari aplikasi
+│   └── rumus-sheet.css                      # Stylesheet lembar rumus 1 halaman A4
+├── js/
+│   ├── formulas.js                          # Mesin rumus ilmiah murni & audit hitung manual
+│   ├── data.js                              # Data uji 6 atlet × 28 hari (berlabel SIMULASI)
+│   ├── charts.js                            # 4 grafik interaktif Canvas 2D HiDPI
+│   ├── export.js                            # Ekspor CSV, Backup JSON & Print PDF
+│   ├── app.js                               # Controller UI, validasi, CRUD, localStorage
+│   └── rumus-print.js                       # Event cetak lembar rumus standalone
+├── deliverables/
+│   ├── lembar_rumus_dan_rujukan.html        # Lembar rumus & rujukan 1 hlm (Print → Save as PDF)
+│   ├── data_uji_simulasi_bulutangkis.csv    # 138 baris data uji simulasi (siap dikumpulkan)
+│   ├── rekap_tim_simulasi_bulutangkis.csv   # Rekap metrik 6 atlet (siap cek di Excel)
+│   ├── draft_5_slide_presentasi.md          # Materi lengkap 5 slide presentasi
+│   └── skrip_video_demo_2_menit.md          # Skrip detik-demi-detik video demo ≤ 2 menit
+└── README.md
 ```
 
 ---
 
-## Cara Menjalankan & Deploy Link Aktif
+## Cara Menjalankan & Deploy Link Aktif (Tanpa Instalasi)
 
 ### Uji Lokal
-- **Website React JSX langsung di browser (tanpa instalasi Node.js):** Klik dua kali file `shuttleload-jsx.html` (memerlukan koneksi internet untuk React 18 & Babel Standalone CDN; data tetap tersimpan otomatis di `localStorage` browser).
-- **Komponen React JSX modular:** `ShuttleLoad.jsx` dapat langsung diimpor ke proyek Vite / Next.js / React (`import ShuttleLoad from "./ShuttleLoad.jsx"`).
+Cukup klik dua kali file `index.html` di browser Chrome / Edge / Firefox. Karena seluruh script dimuat sebagai file eksternal klasik (`defer`) tanpa ketergantungan CDN atau server backend, aplikasi langsung berjalan penuh bahkan secara offline!
 
 ### Deploy Gratis ke Internet (Pilih Salah Satu)
-Sebelum deploy, salin/ubah nama `shuttleload-jsx.html` menjadi `index.html` agar otomatis terbuka sebagai halaman utama.
 1. **Netlify Drop (paling cepat, ±1 menit):**
    - Buka https://app.netlify.com/drop
    - Tarik & lepas seluruh folder `shuttleload-srpe` ke halaman tersebut
@@ -84,7 +82,7 @@ Sebelum deploy, salin/ubah nama `shuttleload-jsx.html` menjadi `index.html` agar
 
 ## Transparansi Alat Bantu & Rujukan Ilmiah
 
-- **Alat Bantu Pengembangan:** React 18 (JSX), Canvas 2D API, `localStorage`, serta bantuan AI dalam penyusunan struktur kode dan dokumentasi (sesuai ketentuan Slide 9 PPT UAS).
+- **Alat Bantu Pengembangan:** HTML5, CSS3, JavaScript (ES6+) eksternal murni, Canvas 2D API, `localStorage`, serta bantuan AI dalam penyusunan struktur kode dan dokumentasi (sesuai ketentuan Slide 9 PPT UAS).
 - **Rujukan Ilmiah:**
   1. Borg, G. A. (1982). Psychophysical bases of perceived exertion. *Med Sci Sports Exerc*, 14(5), 377–381.
   2. Foster, C. (1998). Monitoring training in athletes with reference to overtraining syndrome. *Med Sci Sports Exerc*, 30(7), 1164–1168. doi:10.1097/00005768-199807000-00023

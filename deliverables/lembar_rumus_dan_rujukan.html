@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lembar Rumus &amp; Rujukan (1 Halaman) — ShuttleLoad B1</title>
+  <link rel="stylesheet" href="../css/rumus-sheet.css">
+  <script src="../js/rumus-print.js" defer></script>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-info"><strong>Petunjuk:</strong> Klik tombol cetak lalu pilih <em>Save as PDF</em> (A4 Portrait, skala 100%, matikan Header/Footer browser).</div>
+    <button type="button" class="print-btn" id="btn-print-sheet">Cetak / Simpan PDF (1 Halaman)</button>
+  </div>
+
+  <article class="sheet">
+    <header class="sheet-header">
+      <div>
+        <p class="eyebrow">Lembar Rumus &amp; Rujukan Ilmiah · UAS Teknologi Olahraga</p>
+        <h1>ShuttleLoad — Monitoring Beban Latihan sRPE (B1)</h1>
+      </div>
+      <div class="meta-box">
+        <strong>Abdul Hafidz Maksum</strong><br>
+        Cabang: Bulu Tangkis<br>
+        D4 Analisis Performa Olahraga · UNESA<br>
+        Dosen: Donny Ardy Kusuma
+      </div>
+    </header>
+
+    <section>
+      <h2>1. Daftar Rumus, Variabel &amp; Satuan</h2>
+      <table class="formula-table">
+        <thead>
+          <tr>
+            <th>Metrik</th>
+            <th>Rumus Matematis</th>
+            <th>Variabel &amp; Satuan</th>
+            <th>Rujukan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Beban Harian (sRPE)</strong></td>
+            <td class="eq">sRPE = RPE × Durasi</td>
+            <td>RPE: skor Borg CR-10 (0–10); Durasi: menit; Output: <em>Arbitrary Units</em> (AU)</td>
+            <td>Foster dkk. (2001); Borg (1982)</td>
+          </tr>
+          <tr>
+            <td><strong>Beban Mingguan</strong></td>
+            <td class="eq">W = Σ Load<sub>i</sub> (i = 1..7)</td>
+            <td>Jumlah beban 7 hari berurutan; hari istirahat dihitung 0 AU; Output: AU/minggu</td>
+            <td>Foster (1998)</td>
+          </tr>
+          <tr>
+            <td><strong>Rata-rata &amp; SD Harian</strong></td>
+            <td class="eq">Mean<sub>7</sub> = W ÷ 7<br>SD<sub>p</sub> = √[Σ(x<sub>i</sub> − Mean<sub>7</sub>)² ÷ 7]</td>
+            <td>Simpangan baku populasi 7 hari (setara fungsi Excel <code>STDEV.P</code>); Output: AU</td>
+            <td>Foster (1998)</td>
+          </tr>
+          <tr>
+            <td><strong>Monotoni Latihan</strong></td>
+            <td class="eq">Monotony = Mean<sub>7</sub> ÷ SD<sub>p</sub></td>
+            <td>Rasio keseragaman beban harian (tanpa satuan; bila SD = 0 tampil <code>–</code>)</td>
+            <td>Foster (1998)</td>
+          </tr>
+          <tr>
+            <td><strong>Training Strain</strong></td>
+            <td class="eq">Strain = W × Monotony</td>
+            <td>Indeks tekanan total mingguan terhadap atlet; Output: AU</td>
+            <td>Foster (1998)</td>
+          </tr>
+          <tr>
+            <td><strong>ACWR 7:28 (Coupled)</strong></td>
+            <td class="eq">ACWR = Mean<sub>7</sub> ÷ Mean<sub>28</sub></td>
+            <td>Beban akut 7 hari dibanding rata-rata kronis 28 hari; rasio tanpa satuan</td>
+            <td>Gabbett (2016)</td>
+          </tr>
+          <tr>
+            <td><strong>ACWR 7:21 (Uncoupled)</strong></td>
+            <td class="eq">ACWR<sub>u</sub> = Mean<sub>7</sub> ÷ Mean<sub>21_lalu</sub></td>
+            <td>Pembanding tanpa <em>mathematical coupling</em> (7 hari vs 21 hari sebelumnya)</td>
+            <td>Lolli dkk. (2019)</td>
+          </tr>
+          <tr>
+            <td><strong>Perubahan Mingguan</strong></td>
+            <td class="eq">Δ% = ((W<sub>ini</sub> − W<sub>lalu</sub>) ÷ W<sub>lalu</sub>) × 100%</td>
+            <td>Persentase naik/turun beban dibanding minggu sebelumnya; Output: %</td>
+            <td>Gabbett (2016)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="grid-2">
+      <div class="box">
+        <h2>2. Contoh Verifikasi Hitung Manual</h2>
+        <p><strong>Atlet Uji (SIMULASI):</strong> Raka Pratama (BT-01 · Tunggal Putra)<br>
+           <strong>Jendela 7 Hari:</strong> 18–24 Des 2026 (570, 540, 260, 770, 400, 150, 0 AU)</p>
+        <div class="calc-mono">
+          • Contoh 1 sesi (18 Des): 6 × 95 mnt = <strong>570 AU</strong><br>
+          • Total 7 hari (W): 570+540+260+770+400+150+0 = <strong>2.690 AU</strong><br>
+          • Rata-rata 7 hari: 2.690 ÷ 7 = <strong>384,29 AU/hari</strong><br>
+          • SD<sub>p</sub> (STDEV.P): <strong>246,63 AU</strong><br>
+          • Monotoni: 384,29 ÷ 246,63 = <strong>1,56</strong><br>
+          • Strain: 2.690 × 1,5582 = <strong>4.191 AU</strong><br>
+          • Rata-rata 28 hr: 10.125 ÷ 28 = <strong>361,61 AU/hari</strong><br>
+          • ACWR (7:28): 384,29 ÷ 361,61 = <strong>1,06</strong> (Optimal)<br>
+          • ACWR<sub>u</sub> (7:21): 384,29 ÷ 354,05 = <strong>1,09</strong><br>
+          • Δ Mingguan: ((2.690−2.560) ÷ 2.560)×100% = <strong>+5,1%</strong>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>3. Ambang Batas Interpretasi</h2>
+        <table class="norm-table">
+          <thead>
+            <tr><th>Metrik</th><th>Rentang</th><th>Kategori</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>ACWR 7:28</td><td>&lt; 0,80</td><td>Rendah / Undertraining</td></tr>
+            <tr><td>ACWR 7:28</td><td>0,80 – 1,30</td><td>Optimal (Sweet Spot)</td></tr>
+            <tr><td>ACWR 7:28</td><td>1,31 – 1,50</td><td>Waspada (Moderat)</td></tr>
+            <tr><td>ACWR 7:28</td><td>&gt; 1,50</td><td>Risiko Lonjakan Tinggi</td></tr>
+            <tr><td>Monotoni</td><td>&lt; 1,50</td><td>Variasi Baik</td></tr>
+            <tr><td>Monotoni</td><td>1,50 – 2,00</td><td>Monotoni Moderat</td></tr>
+            <tr><td>Monotoni</td><td>&gt; 2,00</td><td>Monotoni Tinggi</td></tr>
+            <tr><td>Δ Mingguan</td><td>≤ 10% / 10–15% / &gt; 15%</td><td>Aman / Hati-hati / Lonjakan</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Ringkasan Skala Borg CR-10 &amp; Waktu Pengisian</h2>
+      <table class="norm-table">
+        <thead>
+          <tr><th>Skor</th><th>Keterangan Subjektif</th><th>Zona</th><th>Prosedur Lapangan</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>0 – 1</strong></td><td>Istirahat / sangat ringan sekali</td><td>Istirahat / Pemulihan</td><td rowspan="5">Atlet diminta memilih skor <strong>15–30 menit</strong> setelah latihan selesai berdasarkan persepsi usaha keseluruhan sesi (bukan hanya menit terakhir), sesuai protokol Foster dkk. (2001).</td></tr>
+          <tr><td><strong>2 – 3</strong></td><td>Ringan – sedang</td><td>Rendah (Aerobik ringan)</td></tr>
+          <tr><td><strong>4 – 5</strong></td><td>Agak berat – berat</td><td>Sedang (Drilling terkontrol)</td></tr>
+          <tr><td><strong>6 – 7</strong></td><td>Berat – sangat berat</td><td>Tinggi (Multi-shuttle / Match)</td></tr>
+          <tr><td><strong>8 – 10</strong></td><td>Sangat berat sekali – maksimal</td><td>Maksimal (Turnamen / Final)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>5. Daftar Rujukan Ilmiah Primer</h2>
+      <ol class="refs">
+        <li>Borg, G. A. (1982). Psychophysical bases of perceived exertion. <em>Medicine &amp; Science in Sports &amp; Exercise</em>, 14(5), 377–381.</li>
+        <li>Foster, C. (1998). Monitoring training in athletes with reference to overtraining syndrome. <em>Medicine &amp; Science in Sports &amp; Exercise</em>, 30(7), 1164–1168. doi:10.1097/00005768-199807000-00023</li>
+        <li>Foster, C., Florhaug, J. A., Franklin, J., Gottschall, L., Hrovatin, L. A., Parker, S., Doleshal, P., &amp; Dodge, C. (2001). A new approach to monitoring exercise training. <em>Journal of Strength and Conditioning Research</em>, 15(1), 109–115. doi:10.1519/00124278-200102000-00019</li>
+        <li>Gabbett, T. J. (2016). The training—injury prevention paradox: should athletes be training smarter and harder? <em>British Journal of Sports Medicine</em>, 50(5), 273–280. doi:10.1136/bjsports-2015-095788</li>
+        <li>Lolli, L., Batterham, A. M., Hawkins, R., Kelly, D. M., Strudwick, A. J., Thorpe, R., Gregson, W., &amp; Atkinson, G. (2019). Mathematical coupling causes spurious correlation within the conventional acute-to-chronic workload ratio calculations. <em>British Journal of Sports Medicine</em>, 53(15), 921–922. doi:10.1136/bjsports-2017-098110</li>
+      </ol>
+    </section>
+
+    <div class="note-box">
+      <strong>Catatan Keterbatasan &amp; Transparansi Alat Bantu:</strong> Metrik sRPE dan ACWR adalah alat bantu keputusan kepelatihan, bukan diagnosis cedera medis tunggal; wajib dikombinasikan dengan pemantauan <em>wellness</em> dan keluhan atlet. Pembulatan angka akhir pada tabel laporan menggunakan 2 desimal (rasio) dan 0 desimal (AU), sedangkan perhitungan internal memakai presisi penuh IEEE-754. Aplikasi dibangun dengan HTML5, CSS3, JavaScript eksternal murni, Canvas 2D API, dan <code>localStorage</code> dengan bantuan AI untuk penyusunan kode &amp; dokumentasi.
+    </div>
+
+    <footer class="sheet-footer">
+      <span>ShuttleLoad · B1 Beban Latihan sRPE · Bulu Tangkis</span>
+      <span>Data contoh berasal dari dataset <strong>SIMULASI</strong> (6 atlet × 28 hari)</span>
+      <span>UAS Teknologi Olahraga · 2026</span>
+    </footer>
+  </article>
+</body>
+</html>
