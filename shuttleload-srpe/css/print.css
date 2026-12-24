@@ -1,0 +1,123 @@
+/* ==========================================================================
+   ShuttleLoad — Stylesheet Cetak PDF (Eksternal)
+   Mendukung mode laporan analisis & mode Lembar Rumus 1 Halaman A4
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 13mm;
+  }
+
+  :root,
+  [data-theme="dark"] {
+    --bg-page: #ffffff;
+    --bg-surface: #ffffff;
+    --bg-elevated: #f8fafc;
+    --bg-muted: #f1f5f9;
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #475569;
+    --border-color: #cbd5e1;
+    --border-strong: #94a3b8;
+    --accent: #0f766e;
+    --accent-text: #0f766e;
+    --accent-soft: #e6fffa;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding: 0 !important;
+    font-size: 10.5pt;
+  }
+
+  .app-header,
+  .desktop-nav,
+  .mobile-nav,
+  .sim-banner,
+  .theme-toggle,
+  .btn,
+  .filter-bar,
+  .table-toolbar,
+  .pagination-bar,
+  .modal-backdrop,
+  .toast-container,
+  .chart-tooltip,
+  .no-print {
+    display: none !important;
+  }
+
+  .print-header {
+    display: block !important;
+    border-bottom: 2px solid #0f766e;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+
+  .print-header h1 {
+    font-size: 15pt;
+    color: #0f172a;
+  }
+
+  .print-header p {
+    font-size: 9pt;
+    color: #475569;
+    margin-top: 3px;
+  }
+
+  .app-main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .card {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 12px;
+  }
+
+  .two-col,
+  .two-col-wide,
+  .interp-grid,
+  .formula-grid {
+    display: grid !important;
+    gap: 10px !important;
+  }
+
+  .formula-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .chart-wrap,
+  .chart-wrap-tall,
+  .chart-wrap-donut {
+    height: 210px !important;
+  }
+
+  /* Print mode khusus: hanya cetak tab Rumus 1 Halaman */
+  body.print-formula-only .tab-panel {
+    display: none !important;
+  }
+
+  body.print-formula-only #panel-rumus {
+    display: block !important;
+  }
+
+  /* Print mode laporan: cetak tab Analisis */
+  body.print-report-only .tab-panel {
+    display: none !important;
+  }
+
+  body.print-report-only #panel-analisis {
+    display: block !important;
+  }
+
+  .app-footer {
+    padding: 8px 0 0 !important;
+    border-top: 1px solid #cbd5e1 !important;
+    font-size: 8pt !important;
+  }
+}
